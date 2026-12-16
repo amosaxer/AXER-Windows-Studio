@@ -1,0 +1,189 @@
+[
+  {
+    "name":"Get-ComputerInfo",
+    "category":"System information",
+    "description":"Summarizes operating-system and computer properties from the local machine.",
+    "what":"Reads system information through Windows management interfaces. The result can include device identity and organization details.",
+    "parameters":[{"name":"-Property","meaning":"Optional wildcard pattern to limit the returned property names."}],
+    "example":"Get-ComputerInfo -Property 'WindowsProductName','WindowsVersion','OsArchitecture'",
+    "output":"A PowerShell object with selected product name, release/build information, and architecture; exact values vary by Windows release.",
+    "risk":"Low",
+    "undo":"Read-only; nothing to undo. Review output for identifying data before sharing it."
+  },
+  {
+    "name":"Get-CimInstance Win32_OperatingSystem",
+    "category":"System information",
+    "description":"Reads operating-system properties from the local Windows installation.",
+    "what":"Queries the Win32_OperatingSystem CIM class. It does not modify Windows.",
+    "parameters":[{"name":"-ClassName","meaning":"Specifies the CIM class to query; this example uses Win32_OperatingSystem."},{"name":"Select-Object","meaning":"PowerShell filtering command used here to show only chosen properties."}],
+    "example":"Get-CimInstance -ClassName Win32_OperatingSystem | Select-Object Caption, Version, OSArchitecture",
+    "output":"One object containing the Windows caption, version, and architecture.",
+    "risk":"Low",
+    "undo":"Read-only; nothing to undo. Avoid publishing full device inventory."
+  },
+  {
+    "name":"Get-Location",
+    "category":"File management",
+    "description":"Shows the current PowerShell working directory.",
+    "what":"Returns the path PowerShell treats as the current location. It does not change folders or files.",
+    "parameters":[{"name":"(none)","meaning":"No parameters are required for the basic current-location query."}],
+    "example":"Get-Location",
+    "output":"A Path value, such as the current user's working directory.",
+    "risk":"Low",
+    "undo":"Read-only; nothing to undo."
+  },
+  {
+    "name":"Get-ChildItem",
+    "category":"File management",
+    "description":"Lists files and folders at a path without changing them.",
+    "what":"Enumerates items. By default, hidden items may not be shown. Listing a file does not establish that it is safe.",
+    "parameters":[{"name":"-Path","meaning":"The folder or file path to inspect."},{"name":"-Force","meaning":"Includes hidden/system entries in the listing; does not bypass access controls."}],
+    "example":"Get-ChildItem -Path 'C:\\Users\\Public\\Documents'",
+    "output":"A list of names, types, and timestamps for items the current account can read.",
+    "risk":"Low",
+    "undo":"Read-only; nothing to undo. Avoid sharing private filenames or paths publicly."
+  },
+  {
+    "name":"Get-FileHash",
+    "category":"File management",
+    "description":"Calculates a cryptographic hash for a file so copies can be compared.",
+    "what":"Reads the specified file and computes a digest. A matching SHA-256 hash is evidence that two files have matching content.",
+    "parameters":[{"name":"-Path","meaning":"The file to read."},{"name":"-Algorithm","meaning":"Hash algorithm; SHA256 is a common modern choice."}],
+    "example":"Get-FileHash -Path 'C:\\Users\\Public\\Downloads\\installer.exe' -Algorithm SHA256",
+    "output":"An object with Algorithm, Hash, and Path properties.",
+    "risk":"Low",
+    "undo":"Read-only; nothing to undo. Compare the hash only with one published by the software's trusted publisher."
+  },
+  {
+    "name":"Get-NetIPConfiguration",
+    "category":"Networking",
+    "description":"Displays IP configuration for network interfaces.",
+    "what":"Reads local adapter, address, gateway, and DNS details. Output can reveal private network information.",
+    "parameters":[{"name":"-InterfaceAlias","meaning":"Optional filter for a named adapter, such as Wi-Fi or Ethernet."}],
+    "example":"Get-NetIPConfiguration",
+    "output":"One or more interface objects with IPv4/IPv6 addresses, gateways, and DNS server information where configured.",
+    "risk":"Low",
+    "undo":"Read-only; nothing to undo. Redact IP addresses and DNS/network names before sharing output."
+  },
+  {
+    "name":"Test-NetConnection",
+    "category":"Networking",
+    "description":"Tests connectivity to a host and, optionally, a TCP port.",
+    "what":"Performs a network diagnostic such as name resolution, route selection, ping, or a TCP connection test. The result does not identify a fault by itself.",
+    "parameters":[{"name":"-ComputerName","meaning":"Hostname or IP address to test."},{"name":"-Port","meaning":"Optional TCP port to probe, for example 443 for HTTPS."}],
+    "example":"Test-NetConnection -ComputerName learn.microsoft.com -Port 443",
+    "output":"A diagnostic object including DNS, route, ping, and TcpTestSucceeded information when applicable.",
+    "risk":"Low",
+    "undo":"No persistent change; nothing to undo. Test only hosts you are authorized to contact."
+  },
+  {
+    "name":"Get-Process",
+    "category":"Diagnostics",
+    "description":"Lists running processes and selected resource information.",
+    "what":"Reads the local process table. Process names and memory values are snapshots and are not a diagnosis.",
+    "parameters":[{"name":"-Name","meaning":"Optional process-name filter without the .exe suffix."},{"name":"Select-Object","meaning":"Limits the displayed fields or number of returned items."}],
+    "example":"Get-Process | Sort-Object CPU -Descending | Select-Object -First 8 Name, Id, CPU",
+    "output":"A short list of processes with name, process ID, and accumulated CPU time where available.",
+    "risk":"Low",
+    "undo":"Read-only; nothing to undo. This command does not stop or change processes."
+  },
+  {
+    "name":"Get-WinEvent",
+    "category":"Diagnostics",
+    "description":"Reads event records from a Windows event log.",
+    "what":"Queries the local event log. Some logs require administrator permissions; events can contain usernames, paths, or device details.",
+    "parameters":[{"name":"-LogName","meaning":"Selects a log, such as System or Application."},{"name":"-MaxEvents","meaning":"Caps the number of newest events returned."}],
+    "example":"Get-WinEvent -LogName System -MaxEvents 10 | Select-Object TimeCreated, Id, LevelDisplayName, ProviderName",
+    "output":"Up to ten recent event objects with time, event ID, level, and provider.",
+    "risk":"Low",
+    "undo":"Read-only; nothing to undo. Redact personal or organizational details before sharing event data."
+  },
+  {
+    "name":"powercfg /L",
+    "category":"Power management",
+    "description":"Lists power schemes available on the current Windows installation.",
+    "what":"Queries power scheme names and GUIDs. It does not switch the active scheme.",
+    "parameters":[{"name":"/L","meaning":"Lists power schemes; `/list` is the long form."}],
+    "example":"powercfg /L",
+    "output":"A list of available power schemes with GUIDs and an indicator for the active plan.",
+    "risk":"Low",
+    "undo":"Read-only; nothing to undo. Use Settings > System > Power & battery to change power mode intentionally."
+  },
+  {
+    "name":"Get-CimInstance Win32_Battery",
+    "category":"Power management",
+    "description":"Reads battery status where Windows exposes a battery device.",
+    "what":"Queries battery-related properties. Desktop PCs and some devices may return no battery instance or incomplete values.",
+    "parameters":[{"name":"-ClassName","meaning":"Specifies the CIM class; this example uses Win32_Battery."}],
+    "example":"Get-CimInstance -ClassName Win32_Battery | Select-Object Name, BatteryStatus, EstimatedChargeRemaining",
+    "output":"Battery name, status code, and estimated charge percentage when provided by firmware.",
+    "risk":"Low",
+    "undo":"Read-only; nothing to undo. Firmware-reported values may be approximate."
+  },
+  {
+    "name":"Get-Volume",
+    "category":"System maintenance",
+    "description":"Lists mounted volumes and their filesystem and capacity information.",
+    "what":"Reads volume metadata and free-space values. It does not format or repair a disk.",
+    "parameters":[{"name":"-DriveLetter","meaning":"Optional drive-letter filter, such as C."}],
+    "example":"Get-Volume | Select-Object DriveLetter, FileSystemLabel, FileSystem, Size, SizeRemaining",
+    "output":"Volume information, including size and remaining capacity where available.",
+    "risk":"Low",
+    "undo":"Read-only; nothing to undo. Do not confuse this inspection command with disk formatting or repair tools."
+  },
+  {
+    "name":"sfc /verifyonly",
+    "category":"System maintenance",
+    "description":"Verifies protected Windows system files without attempting repairs.",
+    "what":"Runs System File Checker in verification-only mode. This can take time and may require an elevated terminal.",
+    "parameters":[{"name":"/verifyonly","meaning":"Scans integrity of protected system files without repairing them."}],
+    "example":"sfc /verifyonly",
+    "output":"A progress indicator and a summary stating whether integrity violations were found.",
+    "risk":"Moderate",
+    "undo":"Verification-only; no repairs are made. Close the terminal when it finishes. If problems are reported, follow current Microsoft guidance rather than guessing at repair commands."
+  },
+  {
+    "name":"DISM /Online /Cleanup-Image /CheckHealth",
+    "category":"System maintenance",
+    "description":"Checks whether the running Windows image has already been marked as corrupted.",
+    "what":"Performs a quick image-health check. It is not a full scan and does not repair the image.",
+    "parameters":[{"name":"/Online","meaning":"Targets the currently running Windows installation."},{"name":"/Cleanup-Image","meaning":"Selects Windows image servicing operations."},{"name":"/CheckHealth","meaning":"Reports whether corruption has been detected/marked; does not perform repair."}],
+    "example":"DISM /Online /Cleanup-Image /CheckHealth",
+    "output":"A status message indicating no component-store corruption was detected or that corruption was detected.",
+    "risk":"Moderate",
+    "undo":"Check-only; no repair is performed. Run from an elevated terminal only if needed. For reported issues, use Microsoft's current repair documentation."
+  },
+  {
+    "name":"Get-Culture",
+    "category":"User configuration",
+    "description":"Shows the current user's culture and regional formatting settings.",
+    "what":"Reads culture settings used by applications for date, number, and language conventions.",
+    "parameters":[{"name":"(none)","meaning":"No parameters are required for the current user's culture."}],
+    "example":"Get-Culture",
+    "output":"Culture name plus date, number, and text formatting properties.",
+    "risk":"Low",
+    "undo":"Read-only; nothing to undo. Change regional settings in Windows Settings if needed."
+  },
+  {
+    "name":"Get-TimeZone",
+    "category":"User configuration",
+    "description":"Displays the system's configured time zone.",
+    "what":"Reads the current Windows time-zone configuration.",
+    "parameters":[{"name":"(none)","meaning":"No parameters are required to read the configured time zone."}],
+    "example":"Get-TimeZone",
+    "output":"A time-zone object including its identifier, display name, and offset.",
+    "risk":"Low",
+    "undo":"Read-only; nothing to undo. Change time zone through Settings > Time & language > Date & time."
+  },
+  {
+    "name":"Get-ExecutionPolicy -List",
+    "category":"User configuration",
+    "description":"Displays PowerShell script execution policy values at each scope.",
+    "what":"Reads policy configuration. Execution policy is not a security boundary and changing it does not make an untrusted script safe.",
+    "parameters":[{"name":"-List","meaning":"Shows policies by scope, such as MachinePolicy, CurrentUser, and LocalMachine."}],
+    "example":"Get-ExecutionPolicy -List",
+    "output":"A table listing each policy scope and its current value.",
+    "risk":"Low",
+    "undo":"Read-only; nothing to undo. Do not change execution policy just to run an unknown script; review Microsoft's documentation and the script source."
+  }
+]

@@ -1,0 +1,78 @@
+[
+  {
+    "id": "fresh-install",
+    "title": "Fresh Windows installation",
+    "description": "Prepare, install, and reach a stable first desktop.",
+    "items": [
+      {"id":"backup","title":"Back up important files","detail":"Verify that important files exist in a separate backup location and that you can open a sample restore."},
+      {"id":"requirements","title":"Confirm Windows 11 hardware support","detail":"Check the Windows 11 requirements and the PC maker's support page for this exact model."},
+      {"id":"recovery-key","title":"Locate encryption recovery information","detail":"Save any BitLocker or device-encryption recovery key outside the device before reinstalling."},
+      {"id":"edition","title":"Confirm edition and activation path","detail":"Choose Home or Pro for a real requirement and check license/activation details before changing editions."},
+      {"id":"media","title":"Use official installation media","detail":"If reinstalling, create media using Microsoft's official tool and a trusted USB drive."},
+      {"id":"power","title":"Connect reliable power","detail":"Keep a laptop connected to its charger and avoid interrupting setup or firmware updates."},
+      {"id":"region","title":"Set region, keyboard, and language","detail":"Confirm these during first-run setup; they can be adjusted later in Time & language."},
+      {"id":"account","title":"Choose the supported account option","detail":"Select the Microsoft, local, or organization account path offered for your edition and setup scenario."},
+      {"id":"activation","title":"Check Windows activation","detail":"After setup, open Settings > System > Activation and resolve any issue through Microsoft or the device maker."}
+    ]
+  },
+  {
+    "id": "essential-configuration",
+    "title": "Essential configuration",
+    "description": "Bring Windows up to date and tailor the basics for daily use.",
+    "items": [
+      {"id":"updates","title":"Install Windows updates","detail":"Check Windows Update, install applicable updates, restart, and check again."},
+      {"id":"drivers","title":"Review device drivers","detail":"Use Windows Update first; get model-specific drivers from the PC maker when needed."},
+      {"id":"display","title":"Set comfortable display scale","detail":"Keep the recommended resolution and adjust Scale for readability."},
+      {"id":"time","title":"Confirm time and regional formats","detail":"Check time zone, date/time, and regional formats under Settings > Time & language."},
+      {"id":"signin","title":"Set up a secure sign-in","detail":"Configure Windows Hello or another supported sign-in method and keep recovery options current."},
+      {"id":"backup","title":"Choose and test a backup method","detail":"Back up a sample file and verify that it can be restored."},
+      {"id":"storage","title":"Review storage and cleanup settings","detail":"Check free space and inspect what Storage Sense will remove before enabling automatic cleanup."},
+      {"id":"notifications","title":"Tune notifications","detail":"Keep essential security and recovery notices; reduce only alerts you do not need."}
+    ]
+  },
+  {
+    "id": "desktop-customization",
+    "title": "Desktop customization",
+    "description": "Create an intentional workspace using built-in Windows controls.",
+    "items": [
+      {"id":"wallpaper","title":"Choose a suitable background","detail":"Use an image with appropriate rights and a resolution that suits your display."},
+      {"id":"theme","title":"Choose a theme and color mode","detail":"Set Dark or Light mode and check readability across your everyday apps."},
+      {"id":"taskbar","title":"Personalize taskbar items","detail":"Hide only items you do not use; keep useful system status and notifications visible."},
+      {"id":"start","title":"Pin useful apps to Start","detail":"Arrange a small set of frequently used apps and remove unused pins without uninstalling them."},
+      {"id":"explorer","title":"Set File Explorer defaults","detail":"Choose Home or This PC and enable file extensions only if you understand them."},
+      {"id":"icons","title":"Review desktop icons","detail":"Remove shortcuts you do not need; deleting a shortcut is different from uninstalling an app."},
+      {"id":"accessibility","title":"Check accessibility and contrast","detail":"Adjust text size, contrast, pointer, or captions so the desktop remains comfortable to use."},
+      {"id":"focus","title":"Set focus and notification behavior","detail":"Configure Do not disturb without suppressing important alerts."}
+    ]
+  },
+  {
+    "id": "security",
+    "title": "Security essentials",
+    "description": "Check protection, account recovery, and device backups.",
+    "items": [
+      {"id":"security-status","title":"Review Windows Security status","detail":"Check protection status and identify the active antivirus provider."},
+      {"id":"firewall","title":"Confirm firewall profiles are protected","detail":"Review Domain, Private, and Public profiles; keep a supported firewall enabled."},
+      {"id":"updates","title":"Keep security updates current","detail":"Complete applicable Windows and security intelligence updates."},
+      {"id":"account","title":"Review account recovery options","detail":"Verify recovery contact methods or your organization's support path."},
+      {"id":"privacy","title":"Review app privacy permissions","detail":"Check location, camera, microphone, and other permissions for apps you use."},
+      {"id":"backup","title":"Verify file backup","detail":"Confirm backups run and test restoring a noncritical file."},
+      {"id":"encryption","title":"Store encryption recovery keys safely","detail":"Keep recovery information separate from the encrypted device."},
+      {"id":"restore","title":"Understand recovery choices","detail":"Know where to find Startup Repair, System Restore, and Reset this PC before an emergency."}
+    ]
+  },
+  {
+    "id": "development",
+    "title": "Development environment",
+    "description": "Install and verify a focused set of developer tools.",
+    "items": [
+      {"id":"source","title":"Choose official tool sources","detail":"Download VS Code, Git, and Python from their official sites or an approved organization source."},
+      {"id":"vscode","title":"Install Visual Studio Code","detail":"Choose user or system scope intentionally and review PATH/context-menu options."},
+      {"id":"git","title":"Install Git for Windows","detail":"Review editor and PATH choices; set your Git identity per your project needs."},
+      {"id":"python","title":"Install a supported Python version","detail":"Follow python.org or organization instructions and note which launcher is installed."},
+      {"id":"terminal","title":"Open Windows Terminal","detail":"Use a standard non-administrator profile for everyday work."},
+      {"id":"verify","title":"Verify tool versions","detail":"Run git --version, python --version, and code --version in a fresh terminal."},
+      {"id":"venv","title":"Create an isolated Python environment","detail":"Use a project virtual environment when the repository or workflow expects Python dependencies."},
+      {"id":"extensions","title":"Review editor extensions","detail":"Install only extensions from publishers you trust and remove ones you no longer use."}
+    ]
+  }
+]
